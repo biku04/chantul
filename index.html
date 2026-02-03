@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chandrakant & Sheela</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffccd5, #ffd6e0, #fffacd);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(255, 105, 180, 0.3);
+            position: relative;
+            overflow: hidden;
+            border: 8px solid #ff6b8b;
+        }
+        
+        .header {
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        h1 {
+            color: #ff4081;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 0 #ffccd5;
+            animation: bounce 2s infinite alternate;
+        }
+        
+        .nickname {
+            color: #ff6b35;
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: inline-block;
+            transform: rotate(-5deg);
+            background-color: #fffacd;
+            padding: 5px 15px;
+            border-radius: 10px;
+            margin: 0 10px;
+            border: 3px dashed #ff6b35;
+        }
+        
+        .question {
+            font-size: 2.2rem;
+            color: #333;
+            margin: 30px 0;
+            line-height: 1.4;
+        }
+        
+        .sheela-name {
+            color: #ff4081;
+            font-weight: bold;
+            font-size: 2.5rem;
+            text-decoration: underline wavy #ff6b8b;
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 50px 0 30px;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 120px;
+        }
+        
+        .btn {
+            padding: 20px 50px;
+            font-size: 2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .btn:active {
+            transform: scale(0.95);
+        }
+        
+        .btn-yes {
+            background: linear-gradient(145deg, #4caf50, #8bc34a);
+            color: white;
+            border: 5px solid #2e7d32;
+        }
+        
+        .btn-yes:hover {
+            background: linear-gradient(145deg, #66bb6a, #9ccc65);
+            box-shadow: 0 0 30px rgba(76, 175, 80, 0.7);
+        }
+        
+        .btn-no {
+            background: linear-gradient(145deg, #f44336, #ff9800);
+            color: white;
+            border: 5px solid #c62828;
+            position: absolute;
+        }
+        
+        .btn-no:hover {
+            background: linear-gradient(145deg, #ef5350, #ffb74d);
+            box-shadow: 0 0 30px rgba(244, 67, 54, 0.7);
+        }
+        
+        .congratulations {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 215, 0, 0.95);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            animation: fadeIn 0.5s;
+        }
+        
+        .congratulations-content {
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            text-align: center;
+            max-width: 600px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 10px solid #ff4081;
+            animation: popIn 0.8s;
+        }
+        
+        .congratulations h2 {
+            color: #ff4081;
+            font-size: 4rem;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 0 #ffccd5;
+        }
+        
+        .congratulations p {
+            font-size: 2.5rem;
+            color: #333;
+            line-height: 1.4;
+            margin-bottom: 30px;
+        }
+        
+        .close-btn {
+            padding: 15px 40px;
+            font-size: 1.8rem;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        
+        .heart {
+            position: absolute;
+            color: #ff4081;
+            font-size: 24px;
+            opacity: 0.7;
+            animation: float 5s infinite linear;
+        }
+        
+        .sound-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: #ff6b8b;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 20;
+        }
+        
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-20px); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+            75% { transform: translateX(-10px); }
+            100% { transform: translateX(0); }
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .nickname { font-size: 2rem; }
+            .question { font-size: 1.8rem; }
+            .sheela-name { font-size: 2rem; }
+            .btn { font-size: 1.5rem; padding: 15px 30px; }
+            .congratulations h2 { font-size: 3rem; }
+            .congratulations p { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="sound-toggle" id="soundToggle">
+            <i class="fas fa-volume-up"></i>
+        </button>
+        
+        <div class="header">
+            <h1>Dear <span class="nickname">Chuntul</span></h1>
+            <div class="question">
+                Will you marry <span class="sheela-name">Sheela</span>?
+            </div>
+        </div>
+        
+        <div class="buttons-container">
+            <button class="btn btn-yes" id="yesBtn">YES</button>
+            <button class="btn btn-no" id="noBtn">NO</button>
+        </div>
+        
+        <div class="floating-hearts" id="heartsContainer"></div>
+        
+        <div class="congratulations" id="congratulations">
+            <div class="congratulations-content">
+                <h2>Congratulations!</h2>
+                <p>Your brother's always with you!</p>
+                <button class="close-btn" id="closeBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="yesSound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="noSound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-cartoon-falling-whistle-392.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="hoverSound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get elements
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const congratulations = document.getElementById('congratulations');
+            const closeBtn = document.getElementById('closeBtn');
+            const soundToggle = document.getElementById('soundToggle');
+            const heartsContainer = document.getElementById('heartsContainer');
+            
+            // Audio elements
+            const yesSound = document.getElementById('yesSound');
+            const noSound = document.getElementById('noSound');
+            const hoverSound = document.getElementById('hoverSound');
+            
+            // Sound state
+            let soundEnabled = true;
+            
+            // Create floating hearts
+            function createHearts() {
+                for (let i = 0; i < 20; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerHTML = '❤';
+                    heart.style.left = `${Math.random() * 100}%`;
+                    heart.style.animationDelay = `${Math.random() * 5}s`;
+                    heart.style.fontSize = `${Math.random() * 20 + 15}px`;
+                    heartsContainer.appendChild(heart);
+                }
+            }
+            
+            // Initialize hearts
+            createHearts();
+            
+            // Play sound function with toggle check
+            function playSound(audioElement) {
+                if (soundEnabled) {
+                    audioElement.currentTime = 0;
+                    audioElement.play().catch(e => console.log("Audio play failed:", e));
+                }
+            }
+            
+            // Toggle sound
+            soundToggle.addEventListener('click', function() {
+                soundEnabled = !soundEnabled;
+                const icon = this.querySelector('i');
+                if (soundEnabled) {
+                    icon.className = 'fas fa-volume-up';
+                    this.style.backgroundColor = '#ff6b8b';
+                } else {
+                    icon.className = 'fas fa-volume-mute';
+                    this.style.backgroundColor = '#aaa';
+                }
+            });
+            
+            // Yes button click
+            yesBtn.addEventListener('click', function() {
+                playSound(yesSound);
+                congratulations.style.display = 'flex';
+                
+                // Add more celebration hearts
+                for (let i = 0; i < 50; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.classList.add('heart');
+                        heart.innerHTML = '❤';
+                        heart.style.left = `${Math.random() * 100}%`;
+                        heart.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                        heart.style.fontSize = `${Math.random() * 30 + 20}px`;
+                        heart.style.color = i % 2 === 0 ? '#ff4081' : '#ff6b35';
+                        document.body.appendChild(heart);
+                        
+                        // Remove heart after animation
+                        setTimeout(() => {
+                            heart.remove();
+                        }, 5000);
+                    }, i * 100);
+                }
+            });
+            
+            // No button click - make it move away
+            noBtn.addEventListener('click', function() {
+                playSound(noSound);
+                
+                // Animate the button to move away
+                const container = document.querySelector('.buttons-container');
+                const containerRect = container.getBoundingClientRect();
+                const btnRect = noBtn.getBoundingClientRect();
+                
+                // Calculate random position within container
+                const maxX = containerRect.width - btnRect.width - 20;
+                const maxY = containerRect.height - btnRect.height - 20;
+                
+                const randomX = Math.random() * maxX;
+                const randomY = Math.random() * maxY;
+                
+                // Apply new position
+                noBtn.style.left = `${randomX}px`;
+                noBtn.style.top = `${randomY}px`;
+                
+                // Add shake animation
+                noBtn.style.animation = 'shake 0.5s';
+                setTimeout(() => {
+                    noBtn.style.animation = '';
+                }, 500);
+            });
+            
+            // Close congratulations message
+            closeBtn.addEventListener('click', function() {
+                congratulations.style.display = 'none';
+            });
+            
+            // Hover sound effects for buttons
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    playSound(hoverSound);
+                });
+            });
+            
+            // Make the No button move when mouse approaches (optional extra interactivity)
+            noBtn.addEventListener('mouseenter', function() {
+                // 30% chance to move when mouse hovers
+                if (Math.random() < 0.3) {
+                    const container = document.querySelector('.buttons-container');
+                    const containerRect = container.getBoundingClientRect();
+                    const btnRect = noBtn.getBoundingClientRect();
+                    
+                    const maxX = containerRect.width - btnRect.width - 20;
+                    const maxY = containerRect.height - btnRect.height - 20;
+                    
+                    const randomX = Math.random() * maxX;
+                    const randomY = Math.random() * maxY;
+                    
+                    noBtn.style.left = `${randomX}px`;
+                    noBtn.style.top = `${randomY}px`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
